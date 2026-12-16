@@ -314,6 +314,12 @@ function BotwerxBotContent({ t, onSelectTab }) {
                 </div>
               ))}
             </div>
+            {/* Opens the site assistant, which books a 30-minute call with Keith. */}
+            <div className="hv3-hero-cta">
+              <button type="button" className="hv3-btn hv3-btn-p hv3-btn-lg" onClick={() => openSiteAssistant(b('hero.bookMeetingMessage'))}>
+                <i className="fa-solid fa-calendar" aria-hidden="true"></i> {b('hero.bookMeeting')}
+              </button>
+            </div>
           </div>
 
           {/* The live signup component, unchanged: email check, account
@@ -1104,10 +1110,59 @@ function SiteFooter({ t, tab }) {
   );
 }
 
+// BotWerx's own chat assistant (agent 78 on the chat server): a closed bubble at
+// the bottom right on every tab of this page. It explains BotWerx, BidConnect,
+// the StoreConnect Bot and StoreConnect services, and books a 30-minute video
+// call with Keith. Loaded once when the page mounts and removed completely when
+// leaving it, so it doesn't follow to /login or /dashboard. The script is added
+// on the next tick so StrictMode's mount-unmount-mount in dev loads it once.
+const ASSISTANT_CLIENT_ID = 78;
+const ASSISTANT_SCRIPT_ID = 'botwerx-site-assistant';
+
+function useSiteAssistant() {
+  useEffect(() => {
+    let script = null;
+    const timer = setTimeout(() => {
+      if (document.getElementById(ASSISTANT_SCRIPT_ID)) return;
+      script = document.createElement('script');
+      script.id = ASSISTANT_SCRIPT_ID;
+      script.src = `${getApiUrl()}/chatbot.js?id=${ASSISTANT_CLIENT_ID}`;
+      script.async = true;
+      document.body.appendChild(script);
+    }, 0);
+    return () => {
+      clearTimeout(timer);
+      if (!script) return;
+      script.remove();
+      document.getElementById('chatbot-container')?.remove();
+      document.getElementById('chatbot-typing-styles')?.remove();
+      document.querySelectorAll(`link[href*="/chatbot.css?id=${ASSISTANT_CLIENT_ID}"]`).forEach((el) => el.remove());
+      window.botwerxChatReady = false;
+    };
+  }, []);
+}
+
+// Opens the assistant and sends `message` as the visitor's first line, which
+// starts a booking. The widget queues a request that arrives before it's ready
+// and fires 'botwerx:chat-ready' when it is; if it isn't ready within a few
+// seconds (script blocked or down), go to the contact form instead.
+function openSiteAssistant(message) {
+  if (!window.botwerxChatReady) {
+    const onReady = () => clearTimeout(fallback);
+    const fallback = setTimeout(() => {
+      window.removeEventListener('botwerx:chat-ready', onReady);
+      document.getElementById('hv3-contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 4000);
+    window.addEventListener('botwerx:chat-ready', onReady, { once: true });
+  }
+  window.dispatchEvent(new CustomEvent('botwerx:open-chat', { detail: { message } }));
+}
+
 export default function HomeV3() {
   const { t, i18n } = useTranslation('homev3');
   const lang = i18n.language?.split('-')[0] || 'en';
   useFavicon(FAVICON);
+  useSiteAssistant();
 
   // Links like the login page's "Create Account" arrive as /?tab=botwerx#hv3-signup.
   // The browser doesn't scroll to a hash on client-side navigation, so do it once here.
