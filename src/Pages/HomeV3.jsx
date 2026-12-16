@@ -492,6 +492,30 @@ function BidConnectContent({ t }) {
   const faqs = b('faq.items', { returnObjects: true });
   const plans = b('pricing.plans', { returnObjects: true });
 
+  // Hero offer box: free first auction on a trial (the link goes to the contact form,
+  // like the Trial plan's button) and live support during the auction. Rendered twice:
+  // under the demo video on desktop (keeps the hero short), in the text column when the
+  // hero stacks (HomeV3.css shows one, display:none hides the other from screen readers).
+  const perks = (className) => (
+    <ul className={`hv3-bc-perks ${className}`}>
+      <li>
+        <i className="fa-solid fa-gift hv3-bc-perk-icon" aria-hidden="true"></i>
+        <span>
+          <strong>{b('hero.trialTitle')}</strong> {b('hero.trialText')}{' '}
+          <ScrollLink to="hv3-contact" className="hv3-bc-perk-link">
+            {b('hero.trialLink')} <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </ScrollLink>
+        </span>
+      </li>
+      <li>
+        <i className="fa-solid fa-headset hv3-bc-perk-icon" aria-hidden="true"></i>
+        <span>
+          <strong>{b('hero.supportTitle')}</strong> {b('hero.supportText')}
+        </span>
+      </li>
+    </ul>
+  );
+
   return (
     <>
       {/* ---------------- Hero + live auction illustration ---------------- */}
@@ -507,25 +531,7 @@ function BidConnectContent({ t }) {
               <a href="https://storeconnect.com/" target="_blank" rel="noopener noreferrer">{b('hero.storeLink')}</a>
               {b('hero.storePost')}
             </p>
-            {/* Offer box: free first auction on a trial (the link goes to the contact form,
-                like the Trial plan's button) and live support during the auction. */}
-            <ul className="hv3-bc-perks hv3-indent">
-              <li>
-                <i className="fa-solid fa-gift hv3-bc-perk-icon" aria-hidden="true"></i>
-                <span>
-                  <strong>{b('hero.trialTitle')}</strong> {b('hero.trialText')}{' '}
-                  <ScrollLink to="hv3-contact" className="hv3-bc-perk-link">
-                    {b('hero.trialLink')} <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                  </ScrollLink>
-                </span>
-              </li>
-              <li>
-                <i className="fa-solid fa-headset hv3-bc-perk-icon" aria-hidden="true"></i>
-                <span>
-                  <strong>{b('hero.supportTitle')}</strong> {b('hero.supportText')}
-                </span>
-              </li>
-            </ul>
+            {perks('hv3-bc-perks-inline hv3-indent')}
             {/* hv3-bc-hero-cta narrows the buttons so three fit on one line */}
             <div className={`hv3-hero-cta hv3-indent${BIDCONNECT_SIMULATION_OPEN ? ' hv3-bc-hero-cta' : ''}`}>
               <a href={BIDCONNECT_SIGNUP_URL} className="hv3-btn hv3-btn-p hv3-btn-lg">
@@ -549,6 +555,7 @@ function BidConnectContent({ t }) {
             ) : (
               <BidConnectDemoVideo label={b('demoVideoLabel')} />
             )}
+            {perks('hv3-bc-perks-side')}
           </div>
         </div>
       </section>
