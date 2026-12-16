@@ -158,6 +158,14 @@ body:has(.hv3-page) div[style*="z-index: 99999"]{display:none!important}
 .hv3-bc-perk-link i{font-size:.8em;margin-left:2px}
 /* Hero buttons sit a little closer under the box */
 .hv3-bc-perks + .hv3-hero-cta{margin-top:26px}
+/* Desktop: the box sits under the demo video, as wide as it, so the hero is shorter;
+   stacked layouts keep it in the text column, between the paragraph and the buttons */
+.hv3-bc-perks-side{display:none}
+@media(min-width:1001px){
+  .hv3-bc-perks-inline{display:none}
+  .hv3-bc-perks-inline + .hv3-hero-cta{margin-top:32px}
+  .hv3-bc-perks-side{display:grid;max-width:none;margin-top:24px}
+}
 .hv3-hero-vis{position:relative}
 /* BidConnect hero video: a link to the live demo */
 .hv3-hero-vis-link{display:block;border-radius:11px}
