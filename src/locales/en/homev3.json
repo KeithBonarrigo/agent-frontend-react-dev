@@ -451,7 +451,9 @@
           "title": "Secure & PCI Compliant",
           "description": "Your data is protected with <strong>enterprise-grade security</strong>. We never store your credit card information, and all personal data is <strong>highly encrypted</strong> to keep your business and customers safe."
         }
-      }
+      },
+      "bookMeeting": "Book a meeting",
+      "bookMeetingMessage": "I'd like to book a meeting with Keith"
     },
     "slider": {
       "title": "What Can AI Agents Do For Your Organization?",

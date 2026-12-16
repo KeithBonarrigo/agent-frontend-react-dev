@@ -451,7 +451,9 @@
           "title": "Seguro y Compatible con PCI",
           "description": "Tus datos están protegidos con <strong>seguridad de nivel empresarial</strong>. Nunca almacenamos información de tarjetas de crédito, y todos los datos personales están <strong>altamente encriptados</strong> para mantener tu negocio y clientes seguros."
         }
-      }
+      },
+      "bookMeeting": "Agenda una reunión",
+      "bookMeetingMessage": "Me gustaría agendar una reunión con Keith"
     },
     "slider": {
       "title": "¿Qué Pueden Hacer los Agentes de IA por Tu Organización?",
